@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form action="{% url 'register' %}" method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        <div>{{form.Name.label_tag}}
+        {{form.Name}}
+        {{form.Name.errors}} <br><br></div>
+
+        <div>{{form.Email.label_tag}}
+        {{form.Email}}
+        {{form.Email.errors}} <br><br></div>
+
+        <div>{{form.Contect.label_tag}}
+        {{form.Contect}}
+        {{form.Contect.errors}} <br><br></div>
+
+        <div>{{form.Image.label_tag}}
+        {{form.Image}}
+        {{form.Image.errors}} <br><br></div>
+
+       <div>{{form.Resume.label_tag}}
+        {{form.Resume}}
+        {{form.Resume.errors}} <br><br></div>
+        <button type="submit">Register</button>
+    </form>
+
+    {% if show_login_form %}
+    <form action="{% url 'login' %}" method="post" enctype="multipart/form-data" novalidate>
+        <!-- {% csrf_token %}
+        {{login_form.as_p}} 
+        {{login_form.Email.errors}}
+        -->
+        {% csrf_token %}
+        <div>
+            {{ login_form.Email.label_tag }}
+            {{ login_form.Email }}
+            <span style="color:red">{{ login_form.Email.errors }}</span>
+        </div>
+
+        <div>
+            {{ login_form.Contect.label_tag }}
+            {{ login_form.Contect }}
+            <span style="color:red">{{ login_form.Contect.errors }}</span>
+        </div>
+        <button type="submit">Register</button>
+    </form>
+
+    {% endif %}
+</body>
+
+</html>
